@@ -10,6 +10,7 @@ import { requireAuth, requireAuthAllowPasswordChange, requireCsrf } from '../mid
 import { authLimiter } from '../middleware/rateLimit';
 import { requireStaff } from '../middleware/rbac';
 import { adminCreatorsRouter } from './adminCreators';
+import { adminEnquiriesRouter } from './adminEnquiries';
 
 export const adminRouter = Router();
 
@@ -28,5 +29,6 @@ adminRouter.use(requireAuth);
 
 adminRouter.get('/overview', getOverview);
 adminRouter.use('/creators', adminCreatorsRouter);
+adminRouter.use('/enquiries', adminEnquiriesRouter);
 
-// Added in Parts 7C and 7D: /enquiries, /content
+// Added in Part 7D: /content
