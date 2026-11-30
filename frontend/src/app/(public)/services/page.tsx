@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { withSeo } from '@/lib/seo';
 import { Check } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
@@ -7,19 +6,23 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ButtonLink } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
 import { CallToAction } from '@/sections/CallToAction';
-import { servicesDetail } from '@/lib/servicesDetail';
+import { getServices } from '@/lib/catalog';
+import { optimizedImage } from '@/lib/images';
+import { withSeo } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
 export async function generateMetadata(): Promise<Metadata> {
   return withSeo({
-  title: 'Services',
-  description:
-    'Influencer marketing, creator partnerships, brand collaborations, campaign management, social media strategy, UGC, content production and digital campaigns.',
-  alternates: { canonical: '/services' },
-});
+    title: 'Services',
+    description:
+      'Influencer marketing, creator partnerships, brand collaborations, campaign management, social media strategy, UGC, content production and digital campaigns.',
+    alternates: { canonical: '/services' },
+  });
 }
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const services = await getServices();
+
   return (
     <>
       <Section className="pb-12 pt-20 md:pb-16 md:pt-28">
@@ -29,13 +32,21 @@ export default function ServicesPage() {
               as="h1"
               eyebrow="Services"
               title="How we help brands and creators work well together."
-              description="Eight services, each shaped around what your brand wants to achieve."
+              description="Each service is shaped around what your brand wants to achieve."
             />
           </Reveal>
         </Container>
       </Section>
 
-      {servicesDetail.map((service, index) => {
+      {services.length === 0 ? (
+        <Section tone="alt" className="py-16">
+          <Container>
+            <p className="text-lg">Our services are being updated. Please check back soon.</p>
+          </Container>
+        </Section>
+      ) : null}
+
+      {services.map((service, index) => {
         const reverse = index % 2 === 1;
         return (
           <Section
@@ -54,7 +65,12 @@ export default function ServicesPage() {
                   <h2 id={`${service.slug}-heading`} className="text-3xl sm:text-4xl lg:text-5xl">
                     {service.name}
                   </h2>
-                  <p className="mt-5 text-lg leading-relaxed">{service.description}</p>
+                  <p className="mt-5 text-lg leading-relaxed">{service.summary}</p>
+
+                  <h3 className="mt-8 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-heading">
+                    What it includes
+                  </h3>
+                  <p className="mt-3 leading-relaxed">{service.description}</p>
 
                   <h3 className="mt-8 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-heading">
                     Business benefits
@@ -77,29 +93,21 @@ export default function ServicesPage() {
                 </Reveal>
 
                 <Reveal delay={0.1} className={cn(reverse && 'lg:order-1')}>
-                  <div
-                    role="img"
-                    aria-label={`Illustration placeholder for ${service.name}`}
-                    className="rounded-3xl border border-[color:var(--line)] bg-page p-8 sm:p-10"
-                  >
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-heading">
-                      What it includes
-                    </p>
-                    <ul className="mt-5 flex flex-wrap gap-2.5">
-                      {service.includes.map((item) => (
-                        <li
-                          key={item}
-                          className="rounded-full bg-alt px-4 py-2 text-sm font-medium text-heading"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-8 border-t border-[color:var(--line)] pt-4 text-xs">
-                      Editorial photography for this service will be added once licensed images are
-                      supplied.
-                    </p>
-                  </div>
+                  {service.imageUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={optimizedImage(service.imageUrl, 1200)}
+                      alt={service.imageAlt || service.name}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full rounded-3xl object-cover"
+                    />
+                  ) : (
+                    <div className="flex aspect-[4/3] items-center justify-center rounded-3xl border border-[color:var(--line)] bg-page p-8 text-center">
+                      <p className="max-w-xs text-sm">
+                        Editorial photography for {service.name} will be added once licensed images are supplied.
+                      </p>
+                    </div>
+                  )}
                 </Reveal>
               </div>
             </Container>

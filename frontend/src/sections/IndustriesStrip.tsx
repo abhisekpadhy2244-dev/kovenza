@@ -4,9 +4,12 @@ import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
-import { industryNames } from '@/lib/content';
+import { getIndustries } from '@/lib/catalog';
 
-export function IndustriesStrip() {
+export async function IndustriesStrip() {
+  const industries = await getIndustries();
+  if (industries.length === 0) return null;
+
   return (
     <Section aria-labelledby="industries-heading">
       <Container>
@@ -20,12 +23,12 @@ export function IndustriesStrip() {
 
         <Reveal delay={0.1}>
           <ul className="mt-12 flex flex-wrap gap-3">
-            {industryNames.map((name) => (
+            {industries.map((industry) => (
               <li
-                key={name}
+                key={industry.slug}
                 className="rounded-full border border-[color:var(--line)] px-5 py-3 text-[0.9375rem] font-medium text-heading"
               >
-                {name}
+                {industry.name}
               </li>
             ))}
           </ul>

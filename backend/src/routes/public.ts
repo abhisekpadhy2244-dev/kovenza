@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import { getPublicIndustries, getPublicServices } from '../controllers/publicCatalogController';
+import { getSiteContent } from '../controllers/publicContentController';
 import {
   getFormOptions,
   submitBrandEnquiry,
@@ -10,6 +12,9 @@ import { singleUpload } from '../middleware/upload';
 export const publicRouter = Router();
 
 publicRouter.get('/form-options', getFormOptions);
+publicRouter.get('/site-content', getSiteContent);
+publicRouter.get('/services', getPublicServices);
+publicRouter.get('/industries', getPublicIndustries);
 
 publicRouter.post('/brand-enquiries', formLimiter, submitBrandEnquiry);
 

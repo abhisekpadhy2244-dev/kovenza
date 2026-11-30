@@ -16,7 +16,7 @@ import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Card } from '@/components/ui/Card';
 import { Reveal } from '@/components/ui/Reveal';
-import { services } from '@/lib/content';
+import { getServices } from '@/lib/catalog';
 
 const icons: Record<string, LucideIcon> = {
   'influencer-marketing': Megaphone,
@@ -29,7 +29,10 @@ const icons: Record<string, LucideIcon> = {
   'digital-campaigns': Globe,
 };
 
-export function ServicesGrid() {
+export async function ServicesGrid() {
+  const services = await getServices();
+  if (services.length === 0) return null;
+
   return (
     <Section aria-labelledby="services-heading">
       <Container>
@@ -38,7 +41,7 @@ export function ServicesGrid() {
             id="services-heading"
             eyebrow="Services"
             title="What we do for brands."
-            description="Eight ways we help brands and creators work well together."
+            description="Ways we help brands and creators work well together."
           />
         </Reveal>
 

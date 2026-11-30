@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
-import { withSeo } from '@/lib/seo';
 import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ButtonLink } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
 import { CallToAction } from '@/sections/CallToAction';
-import { industriesDetail } from '@/lib/industriesDetail';
+import { getIndustries } from '@/lib/catalog';
+import { withSeo } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   return withSeo({
-  title: 'Industries',
-  description:
-    'Creator-led marketing for fashion, beauty, technology, food and beverage, travel, fitness, entertainment, automotive, e-commerce and consumer brands.',
-  alternates: { canonical: '/industries' },
-});
+    title: 'Industries',
+    description:
+      'Creator-led marketing for fashion, beauty, technology, food and beverage, travel, fitness, entertainment, automotive, e-commerce and consumer brands.',
+    alternates: { canonical: '/industries' },
+  });
 }
 
 function Chips({ items }: { items: string[] }) {
@@ -29,7 +29,9 @@ function Chips({ items }: { items: string[] }) {
   );
 }
 
-export default function IndustriesPage() {
+export default async function IndustriesPage() {
+  const industries = await getIndustries();
+
   return (
     <>
       <Section className="pb-12 pt-20 md:pb-16 md:pt-28">
@@ -45,7 +47,7 @@ export default function IndustriesPage() {
         </Container>
       </Section>
 
-      {industriesDetail.map((industry, index) => (
+      {industries.map((industry, index) => (
         <Section
           key={industry.slug}
           id={industry.slug}
@@ -77,7 +79,7 @@ export default function IndustriesPage() {
                     <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-heading">
                       Suitable creator categories
                     </h3>
-                    <Chips items={industry.creatorCategories} />
+                    <Chips items={industry.suitableCategories} />
                   </div>
                   <div>
                     <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-heading">
