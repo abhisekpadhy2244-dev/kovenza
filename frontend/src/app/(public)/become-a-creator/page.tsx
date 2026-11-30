@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withSeo } from '@/lib/seo';
 import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -7,11 +8,13 @@ import { CreatorApplicationForm } from '@/components/forms/CreatorApplicationFor
 import { FormUnavailable } from '@/components/forms/FormUnavailable';
 import { getFormOptions } from '@/lib/formOptions';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo({
   title: 'Become a Creator',
   description: 'Apply to be part of the KOVÉNZA creator network and be considered for brand collaborations.',
   alternates: { canonical: '/become-a-creator' },
-};
+});
+}
 
 // The form options come from the API, so this page must not be built ahead of time.
 export const dynamic = 'force-dynamic';

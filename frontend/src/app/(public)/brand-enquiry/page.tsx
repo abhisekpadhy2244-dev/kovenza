@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withSeo } from '@/lib/seo';
 import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -7,11 +8,13 @@ import { BrandEnquiryForm } from '@/components/forms/BrandEnquiryForm';
 import { FormUnavailable } from '@/components/forms/FormUnavailable';
 import { getFormOptions } from '@/lib/formOptions';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo({
   title: 'Brand Enquiry',
   description: 'Tell KOVÉNZA about your brand and campaign goals to start a creator partnership enquiry.',
   alternates: { canonical: '/brand-enquiry' },
-};
+});
+}
 
 // The form options come from the API, so this page must not be built ahead of time.
 export const dynamic = 'force-dynamic';

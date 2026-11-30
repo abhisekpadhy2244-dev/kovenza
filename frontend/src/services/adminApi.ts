@@ -16,7 +16,7 @@ function fieldMessages(details: unknown): Record<string, string> {
   return result;
 }
 
-type Method = 'GET' | 'POST' | 'PATCH' | 'DELETE';
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 async function adminRequest<T>(method: Method, path: string, body?: unknown, form?: FormData): Promise<T> {
   const headers: Record<string, string> = {};
@@ -58,6 +58,7 @@ async function adminRequest<T>(method: Method, path: string, body?: unknown, for
 
 export const adminGet = <T>(path: string) => adminRequest<T>('GET', path);
 export const adminPost = <T>(path: string, body?: unknown) => adminRequest<T>('POST', path, body ?? {});
+export const adminPut = <T>(path: string, body: unknown) => adminRequest<T>('PUT', path, body);
 export const adminPatch = <T>(path: string, body: unknown) => adminRequest<T>('PATCH', path, body);
 export const adminDelete = <T>(path: string) => adminRequest<T>('DELETE', path);
 export const adminUpload = <T>(path: string, form: FormData) => adminRequest<T>('POST', path, undefined, form);

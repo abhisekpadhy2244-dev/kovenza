@@ -4,9 +4,9 @@ import { usePathname } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
 import { reasonForPath, whatsappLink } from '@/lib/whatsapp';
 
-export function WhatsAppButton() {
+export function WhatsAppButton({ number }: { number: string }) {
   const pathname = usePathname();
-  const href = whatsappLink(reasonForPath(pathname));
+  const href = whatsappLink(reasonForPath(pathname), number);
 
   if (!href) return null;
 

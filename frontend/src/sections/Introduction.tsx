@@ -2,8 +2,12 @@ import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
+import { getSiteContent } from '@/lib/siteContent';
 
-export function Introduction() {
+export async function Introduction() {
+  const { content } = await getSiteContent();
+  const intro = content['home.intro'];
+
   return (
     <Section tone="alt" aria-labelledby="intro-heading">
       <Container>
@@ -13,15 +17,8 @@ export function Introduction() {
           </Reveal>
           <Reveal delay={0.1}>
             <div className="space-y-5 text-lg leading-relaxed">
-              <p>
-                KOVÉNZA connects brands with creators, influencers, content producers and digital
-                communities to develop meaningful marketing collaborations and campaigns.
-              </p>
-              <p>
-                Brands tell us what they want to achieve. We help find the right voices, shape the
-                partnership and coordinate the work, so the result feels relevant to the audience it
-                is made for.
-              </p>
+              <p>{intro.paragraph1}</p>
+              <p>{intro.paragraph2}</p>
             </div>
           </Reveal>
         </div>

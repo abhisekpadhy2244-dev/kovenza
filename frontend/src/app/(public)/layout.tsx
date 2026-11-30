@@ -1,8 +1,12 @@
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { SiteBanner } from '@/components/layout/SiteBanner';
 import { WhatsAppButton } from '@/components/layout/WhatsAppButton';
+import { getSiteContact } from '@/lib/siteContent';
 
-export default function PublicLayout({ children }: { children: React.ReactNode }) {
+export default async function PublicLayout({ children }: { children: React.ReactNode }) {
+  const { contact } = await getSiteContact();
+
   return (
     <>
       <a
@@ -11,10 +15,11 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       >
         Skip to content
       </a>
+      <SiteBanner />
       <Header />
       <main id="main">{children}</main>
       <Footer />
-      <WhatsAppButton />
+      <WhatsAppButton number={contact.whatsappNumber} />
     </>
   );
 }

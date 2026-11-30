@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Logo } from './Logo';
+import { getSiteContact } from '@/lib/siteContent';
 import { Container } from '@/components/ui/Container';
 import { footerMenu, footerServices, legalLinks, siteConfig } from '@/lib/site';
 
 const linkClass = 'text-[0.9375rem] text-dark-text/80 hover:text-dark-text hover:underline underline-offset-4';
 
-export function Footer() {
+export async function Footer() {
+  const { contact, social } = await getSiteContact();
   const year = new Date().getFullYear();
 
   return (
@@ -48,10 +50,10 @@ export function Footer() {
           <div>
             <h2 className="mb-5 font-sans text-sm font-semibold uppercase tracking-[0.14em]">Connect</h2>
             <ul className="space-y-3">
-              {siteConfig.email ? (
+              {contact.email ? (
                 <li>
-                  <a href={`mailto:${siteConfig.email}`} className={linkClass}>
-                    {siteConfig.email}
+                  <a href={`mailto:${contact.email}`} className={linkClass}>
+                    {contact.email}
                   </a>
                 </li>
               ) : null}
@@ -60,7 +62,7 @@ export function Footer() {
                   Contact us
                 </Link>
               </li>
-              {siteConfig.social.map((item) => (
+              {social.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}

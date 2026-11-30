@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withSeo } from '@/lib/seo';
 import { Check } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
@@ -9,12 +10,14 @@ import { CallToAction } from '@/sections/CallToAction';
 import { servicesDetail } from '@/lib/servicesDetail';
 import { cn } from '@/lib/utils';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo({
   title: 'Services',
   description:
     'Influencer marketing, creator partnerships, brand collaborations, campaign management, social media strategy, UGC, content production and digital campaigns.',
   alternates: { canonical: '/services' },
-};
+});
+}
 
 export default function ServicesPage() {
   return (

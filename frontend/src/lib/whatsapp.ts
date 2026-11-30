@@ -10,9 +10,13 @@ const MESSAGES: Record<WhatsAppReason, string> = {
 };
 
 /** Returns null when no official WhatsApp number has been configured. */
-export function whatsappLink(reason: WhatsAppReason = 'general'): string | null {
-  if (!siteConfig.whatsappNumber) return null;
-  return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(MESSAGES[reason])}`;
+export function whatsappLink(
+  reason: WhatsAppReason = 'general',
+  number: string = siteConfig.whatsappNumber,
+): string | null {
+  const digits = number.replace(/\D/g, '');
+  if (!digits) return null;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(MESSAGES[reason])}`;
 }
 
 /** Picks a sensible pre-filled message from the current page. */

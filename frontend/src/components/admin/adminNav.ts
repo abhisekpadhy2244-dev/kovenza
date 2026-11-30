@@ -1,4 +1,4 @@
-import { Inbox, KeyRound, LayoutDashboard, Users, type LucideIcon } from 'lucide-react';
+import { Globe, Inbox, KeyRound, LayoutDashboard, Search, Users, type LucideIcon } from 'lucide-react';
 
 export interface AdminNavItem {
   label: string;
@@ -8,11 +8,13 @@ export interface AdminNavItem {
   permission?: string;
 }
 
-// Only pages that exist are listed. Part 7D adds Website content.
+// Only pages that exist are listed. Part 7D-2 adds services, industries and case studies.
 export const adminNav: AdminNavItem[] = [
   { label: 'Overview', href: '/admin', icon: LayoutDashboard },
   { label: 'Creators', href: '/admin/creators', icon: Users, permission: 'creators:read' },
   { label: 'Enquiries', href: '/admin/enquiries', icon: Inbox, permission: 'enquiries:read' },
+  { label: 'Website content', href: '/admin/content', icon: Globe, permission: 'content:manage' },
+  { label: 'SEO', href: '/admin/seo', icon: Search, permission: 'seo:manage' },
   { label: 'Change password', href: '/admin/change-password', icon: KeyRound },
 ];
 

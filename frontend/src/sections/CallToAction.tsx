@@ -3,8 +3,11 @@ import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ButtonLink } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
+import { getSiteContent } from '@/lib/siteContent';
 
-export function CallToAction() {
+export async function CallToAction() {
+  const { content } = await getSiteContent();
+
   return (
     <Section tone="dark" aria-labelledby="cta-heading">
       <Container>
@@ -13,7 +16,7 @@ export function CallToAction() {
             id="cta-heading"
             eyebrow="Get started"
             title="LET’S CREATE WHAT’S NEXT."
-            description="Tell us what your brand wants to achieve, or apply to be part of our creator network."
+            description={content['home.cta'].description}
           />
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <ButtonLink href="/brand-enquiry" onDark>

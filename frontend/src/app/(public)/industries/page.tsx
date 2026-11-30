@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withSeo } from '@/lib/seo';
 import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -7,12 +8,14 @@ import { Reveal } from '@/components/ui/Reveal';
 import { CallToAction } from '@/sections/CallToAction';
 import { industriesDetail } from '@/lib/industriesDetail';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo({
   title: 'Industries',
   description:
     'Creator-led marketing for fashion, beauty, technology, food and beverage, travel, fitness, entertainment, automotive, e-commerce and consumer brands.',
   alternates: { canonical: '/industries' },
-};
+});
+}
 
 function Chips({ items }: { items: string[] }) {
   return (

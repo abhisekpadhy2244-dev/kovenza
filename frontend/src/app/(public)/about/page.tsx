@@ -1,17 +1,21 @@
 import type { Metadata } from 'next';
+import { withSeo } from '@/lib/seo';
 import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
 import { Card } from '@/components/ui/Card';
 import { CallToAction } from '@/sections/CallToAction';
+import { OurStory } from '@/sections/OurStory';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withSeo({
   title: 'About KOVÉNZA',
   description:
     'KOVÉNZA connects brands with creators, influencers, content producers and digital communities to develop meaningful marketing collaborations.',
   alternates: { canonical: '/about' },
-};
+});
+}
 
 const values = [
   'Creativity',
@@ -62,15 +66,7 @@ export default function AboutPage() {
         <Container>
           <Reveal>
             <SectionHeading id="story-heading" eyebrow="Our Story" title="How KOVÉNZA began." />
-            <div className="mt-8 max-w-3xl rounded-2xl border border-dashed border-heading/30 bg-page p-6 sm:p-8">
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-heading">
-                Content pending
-              </p>
-              <p className="mt-3 text-lg leading-relaxed">
-                The KOVÉNZA team will supply the Our Story text. This section will be editable from
-                the admin dashboard.
-              </p>
-            </div>
+            <OurStory />
           </Reveal>
         </Container>
       </Section>
