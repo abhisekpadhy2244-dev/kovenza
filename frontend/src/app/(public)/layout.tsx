@@ -1,3 +1,4 @@
+import { Analytics } from '@/components/layout/Analytics';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { SiteBanner } from '@/components/layout/SiteBanner';
@@ -20,6 +21,7 @@ export default async function PublicLayout({ children }: { children: React.React
       <main id="main">{children}</main>
       <Footer />
       <WhatsAppButton number={contact.whatsappNumber} />
+      <Analytics />
     </>
   );
 }

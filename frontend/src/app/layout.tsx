@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     url: siteConfig.url,
   },
   twitter: { card: 'summary_large_image' },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
 };
 
 export const viewport: Viewport = {

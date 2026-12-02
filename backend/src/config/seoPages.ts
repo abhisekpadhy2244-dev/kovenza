@@ -4,6 +4,8 @@ export const SEO_PAGES = [
   { path: '/about', label: 'About' },
   { path: '/services', label: 'Services' },
   { path: '/industries', label: 'Industries' },
+  { path: '/creators', label: 'Creators' },
+  { path: '/our-work', label: 'Our Work' },
   { path: '/contact', label: 'Contact' },
   { path: '/brand-enquiry', label: 'Brand Enquiry' },
   { path: '/become-a-creator', label: 'Become a Creator' },
