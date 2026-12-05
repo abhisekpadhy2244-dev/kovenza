@@ -12,6 +12,8 @@ const schema = z
       .enum(["development", "test", "production"])
       .default("development"),
     PORT: z.coerce.number().int().positive().default(4000),
+    TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(1),
+    IP_DEBUG: z.enum(['true', 'false']).default('false'),
 
     DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
     FRONTEND_URL: z.string().url(),

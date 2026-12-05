@@ -1,0 +1,63 @@
+# Render Blueprint: creates the database and the backend API.
+# The frontend is deployed separately (Vercel, or a Render web service). See docs/DEPLOYMENT.md.
+# Values marked "sync: false" are asked for in the Render dashboard. They are never stored in Git.
+
+databases:
+  - name: kovenza-db
+    databaseName: kovenza
+    user: kovenza
+    plan: basic-256mb        # check Render's current plan names
+    ipAllowList: []          # internal access only. Add your IP temporarily for one-off setup.
+
+services:
+  - type: web
+    name: kovenza-api
+    runtime: node
+    rootDir: backend
+    plan: starter            # a paid plan does not sleep. Check Render's current plan names.
+    autoDeploy: true
+    buildCommand: npm ci --include=dev && npm run build
+    preDeployCommand: npx prisma migrate deploy
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kovenza-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: IP_HASH_SALT
+        generateValue: true
+      - key: TRUST_PROXY
+        value: 1
+      - key: IP_DEBUG
+        value: false
+      - key: EMAIL_PROVIDER
+        value: resend
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: ADMIN_NOTIFY_EMAILS
+        sync: false
+      - key: BUSINESS_EMAIL
+        sync: false
+      - key: WHATSAPP_NUMBER
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false

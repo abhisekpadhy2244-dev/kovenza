@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { env } from '../config/env';
 import { prisma } from '../config/prisma';
 import { asyncHandler } from '../utils/asyncHandler';
 
@@ -19,3 +20,12 @@ healthRouter.get(
     }
   }),
 );
+
+// Temporary tool for tuning TRUST_PROXY after deployment. Off unless IP_DEBUG=true.
+// It only shows the caller their own address. Switch it off again when you are done.
+if (env.IP_DEBUG === 'true') {
+  healthRouter.get('/ip', (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.json({ ip: req.ip, forwardedFor: req.get('x-forwarded-for') ?? null });
+  });
+}

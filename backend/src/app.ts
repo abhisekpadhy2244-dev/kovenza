@@ -17,7 +17,7 @@ export function createApp() {
   app.disable('x-powered-by');
   // The API sits behind the Next.js proxy and Render's load balancer.
   // Revisit the hop count when deploying (see docs/DEPLOYMENT.md).
-  app.set('trust proxy', 1);
+  app.set('trust proxy', env.TRUST_PROXY);
 
   app.use(helmet());
   app.use(corsMiddleware);
