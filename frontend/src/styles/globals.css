@@ -106,3 +106,85 @@
     transition-duration: 0.01ms !important;
   }
 }
+/* ---------- Splash intro (plays once per session) ---------- */
+html.kv-splash-seen #kv-splash {
+  display: none !important;
+}
+
+#kv-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--page-bg);
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 650ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+#kv-splash.kv-exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Outer wrapper handles the exit, inner image handles the entrance, so skipping mid-animation never jumps. */
+.kv-splash-wrap {
+  transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1), opacity 650ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+#kv-splash.kv-exit .kv-splash-wrap {
+  transform: scale(0.88);
+  opacity: 0;
+}
+
+.kv-splash-logo {
+  display: block;
+  width: min(65vw, 560px);
+  height: auto;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: kv-plunge 1050ms linear both;
+}
+
+@keyframes kv-plunge {
+  0% {
+    transform: scale(2.4);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.92);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  75% {
+    transform: scale(1.035);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.kv-splash-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--body-text);
+  opacity: 0;
+  animation: kv-hint 500ms ease 1100ms both;
+}
+@keyframes kv-hint {
+  to {
+    opacity: 0.8;
+  }
+}
