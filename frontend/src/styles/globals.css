@@ -118,7 +118,7 @@ html.kv-splash-seen #kv-splash {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--page-bg);
+  background: #080c1f;
   cursor: pointer;
   opacity: 1;
   transition: opacity 650ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -179,7 +179,7 @@ html.kv-splash-seen #kv-splash {
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--body-text);
+  color: rgba(255, 255, 255, 0.65);
   opacity: 0;
   animation: kv-hint 500ms ease 1100ms both;
 }
@@ -187,4 +187,132 @@ html.kv-splash-seen #kv-splash {
   to {
     opacity: 0.8;
   }
+}
+/* =====================================================================
+   Public site theme: low-poly dark. Applies only inside .kv-public.
+   Admin and portals never get this class, so they are unchanged.
+   ===================================================================== */
+html:has(.kv-public),
+html:has(.kv-public) body {
+  background: #080c1f;
+  color-scheme: dark;
+}
+
+.kv-public {
+  --header-bg: rgba(8, 12, 31, 0.78);
+  --logo: #ffffff;
+  --nav-text: #d5daf0;
+  --heading: #ffffff;
+  --body-text: #b9c0da;
+  --page-bg: rgba(8, 12, 31, 0.58);
+  --alt-section-bg: rgba(8, 12, 31, 0.8);
+  --hover: #c5b8ff;
+  --highlight: #b5a6ff;
+  --dark-section-bg: rgba(5, 8, 22, 0.9);
+  --line: rgba(255, 255, 255, 0.13);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background-color: #080c1f;
+  color: var(--body-text);
+}
+
+/* The pattern: one fixed layer behind the page (smooth on phones, unlike background-attachment: fixed). */
+.kv-public::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 12, 31, 0.3) 0%, rgba(8, 12, 31, 0.5) 100%),
+    url('/images/low-poly-grid-haikei.svg') center / cover no-repeat;
+}
+
+/* The first section of each page (the hero) lets more of the pattern show. */
+.kv-public main > section:first-of-type {
+  background: rgba(8, 12, 31, 0.34);
+}
+
+/* Header: translucent. The blur sits on a pseudo-element so the mobile menu keeps working. */
+.kv-public header.sticky::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.kv-public #mobile-menu {
+  background: #0a0f26;
+}
+/* The designer's logo is black; show it white on the dark header (the footer already uses the white file). */
+.kv-public header img[src*='kovenza-mark'] {
+  filter: invert(1);
+}
+
+/* Cards stay distinct: a faint tint plus the hairline border. */
+.kv-public [class~='bg-page'][class*='rounded-']:not(input):not(select):not(textarea) {
+  background: rgba(255, 255, 255, 0.055);
+}
+/* Pills and icon circles. */
+.kv-public [class~='bg-alt'][class*='rounded-full'] {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.kv-public .border-heading {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+/* Any border without an explicit colour uses the hairline colour (zero specificity, so utilities still win). */
+:where(.kv-public) *,
+:where(.kv-public) *::before,
+:where(.kv-public) *::after {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Buttons and links: hover is lavender, so text on hover must be navy. */
+.kv-public .hover\:bg-hover:hover,
+.kv-public .bg-button:hover,
+.kv-public .hover\:bg-decor:hover {
+  color: #10152b;
+}
+
+/* Form controls */
+.kv-public :is(input, select, textarea):not([type='checkbox']) {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+.kv-public ::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+.kv-public select option {
+  background: #10152b;
+  color: #ffffff;
+}
+.kv-public input:-webkit-autofill {
+  -webkit-text-fill-color: #ffffff;
+  box-shadow: 0 0 0 1000px #151b3f inset;
+  caret-color: #ffffff;
+}
+
+/* Error text: light red on the dark page, dark red inside the light pink alert boxes. */
+.kv-public .text-\[\#B42318\] {
+  color: #ff9a8f;
+}
+.kv-public .bg-\[\#FEF3F2\] {
+  color: #b42318;
+}
+
+/* The cookie banner must stay solid so it is always readable. */
+.kv-public [role='dialog'] {
+  background: #10152b !important;
+}
+
+.kv-public ::selection {
+  background: #7957ff;
+  color: #ffffff;
 }

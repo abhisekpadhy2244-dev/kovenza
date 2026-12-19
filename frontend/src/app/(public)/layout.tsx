@@ -19,21 +19,24 @@ export default async function PublicLayout({ children }: { children: React.React
       <noscript>
         <style>{'#kv-splash{display:none!important}'}</style>
       </noscript>
-      <link rel="preload" as="image" href="/kovenza-mark.png" />
+      <link rel="preload" as="image" href="/kovenza-mark-white.png" />
       <SplashScreen />
 
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-button focus:px-5 focus:py-3 focus:text-button-text"
-      >
-        Skip to content
-      </a>
-      <SiteBanner />
-      <Header />
-      <main id="main">{children}</main>
-      <Footer />
-      <WhatsAppButton number={contact.whatsappNumber} />
-      <Analytics />
+      {/* kv-public switches on the low-poly dark theme (see globals.css). Admin never uses it. */}
+      <div className="kv-public">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-button focus:px-5 focus:py-3 focus:text-button-text"
+        >
+          Skip to content
+        </a>
+        <SiteBanner />
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <WhatsAppButton number={contact.whatsappNumber} />
+        <Analytics />
+      </div>
     </>
   );
 }

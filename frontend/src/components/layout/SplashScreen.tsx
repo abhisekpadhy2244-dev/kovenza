@@ -99,7 +99,7 @@ export function SplashScreen() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="kv-splash-logo"
-          src="/kovenza-mark.png"
+          src="/kovenza-mark-white.png"
           alt=""
           width={1360}
           height={1130}
