@@ -252,7 +252,8 @@ html:has(.kv-public) body {
   background: #0a0f26;
 }
 /* The designer's logo is black; show it white on the dark header (the footer already uses the white file). */
-.kv-public header img[src*='kovenza-mark'] {
+.kv-public header img[src*='kovenza-mark'],
+.kv-public header img[src*='kovenza-wordmark'] {
   filter: invert(1);
 }
 
